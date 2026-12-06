@@ -40,7 +40,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #cap{position:fixed;left:50%;bottom:9%;transform:translateX(-50%);font-size:40px;font-weight:900;text-shadow:0 2px 8px #000,0 0 18px #000;text-align:center;display:none;line-height:1.25}
 #cap small{display:block;font-size:24px;font-weight:700;color:#ffe9a8}
 #load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mut)}
-@media(max-width:760px){#ctl{top:auto;bottom:10px;right:10px;left:auto;width:180px;max-height:40vh}#leg{display:none}#ttl p{display:none}#probe{bottom:auto;top:120px}}
+#mb{display:none}@media(max-width:760px){#tg{display:none}#ctl,#leg{display:none}#ttl{left:8px;top:8px;padding:6px 9px;border-radius:9px}#ttl h1{font-size:15px}#ex{margin-top:4px;padding:1px 7px;font-size:11px}#ttl p{display:none}.lb{font-size:10px}.lb.deep{font-size:11px}.lb.lv{font-size:10px}.lb::after{height:8px}body.mo #ctl{display:block;top:auto;bottom:70px;left:8px;right:8px;width:auto;max-height:45vh}body.mo #leg{display:block;top:68px;bottom:auto;left:8px;right:8px;width:auto;max-height:22vh;overflow-y:auto;font-size:10px;padding:6px 8px}#mb{display:block;position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;min-height:48px;padding:0 24px;font-size:16px;font-weight:900;border-radius:99px;background:#4fb3ff;color:#04121f;border:0;box-shadow:0 2px 12px rgba(0,0,0,.6)}body.rec #mb{display:none}#probe{bottom:auto;top:58px;right:8px;font-size:11px;padding:6px 8px}}
 body.rec .pan{display:none}body.rec #cap{display:block}body.rec .lb{font-size:22px}body.rec .lb.deep{font-size:28px}#rb,#rs{display:none}body.rec #rb{display:block;position:fixed;left:28px;top:24px;padding:6px 16px;border-radius:99px;background:var(--acc);color:#1a1200;font-weight:900;font-size:24px}body.rec #rs{display:block;position:fixed;right:24px;bottom:16px;font-size:15px;color:#b8c6d6;text-shadow:0 1px 3px #000}
 </style></head><body>
 <div id="load">読み込み中…</div>
@@ -62,7 +62,7 @@ body.rec .pan{display:none}body.rec #cap{display:block}body.rec .lb{font-size:22
 <details><summary>数値と出典</summary><div id="stat"></div>
 <div id="src">湖底: 国土地理院 湖沼データ(田沢湖、昭和41年測量、10mメッシュ水深。約40m格子に間引いて使用)。陸地: Terrain Tiles(Mapzen/AWS Open Data, SRTM等)の概略標高。現代地図: 地理院タイル(標準地図)。湖面は海抜249m。外輪山の最高点は陸地データ上で湖心から7km以内の最高点(約747m)で、概略値です。</div></details>
 </div>
-<div id="probe" class="pan"></div>
+<div id="probe" class="pan"></div><button id="mb">⚙ 操作パネルを開く</button>
 <div id="cap"></div><div id="rb"></div><div id="rs">湖底: 国土地理院 湖沼データ / 陸地: Terrain Tiles(Mapzen・AWS)</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -233,6 +233,7 @@ sts.textContent=ext==='mp4'?'保存しました(tazawako_lakebed_map.mp4)':'保�
 document.getElementById('load').remove();
 (function loop(t){requestAnimationFrame(loop);if(document.body.classList.contains('rec')||document.body.classList.contains('rec2'))return;if(anim)anim(t);ctl.update();place();R.render(scene,cam)})(0);
 }
-{const c=document.getElementById('ctl'),t=document.getElementById('tg');if(innerWidth<760){c.classList.add('min');t.textContent='▼ 操作'}t.onclick=()=>{const m=c.classList.toggle('min');t.textContent=m?'▼ 操作':'▲ たたむ'}}
+{const mb=document.getElementById('mb');mb.onclick=()=>{const o=document.body.classList.toggle('mo');mb.textContent=o?'✕ パネルを閉じる':'⚙ 操作パネルを開く'}}
+{const c=document.getElementById('ctl'),t=document.getElementById('tg');t.onclick=()=>{const m=c.classList.toggle('min');t.textContent=m?'▼ 操作':'▲ たたむ'}}
 </script>
 </body></html>
